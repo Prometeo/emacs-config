@@ -924,6 +924,14 @@ Bash
   (setq sh-basic-offset 2 sh-indentation 2)
 #+END_SRC
 
+Html
+#+BEGIN_SRC emacs-lisp
+(use-package emmet-mode
+  :elpaca t)
+(add-hook 'sgml-mode-hook 'emmet-mode) ;; Auto-start on any markup modes
+(add-hook 'css-mode-hook  'emmet-mode) ;; enable Emmet's css abbreviation.
+#+END_SRC
+
 Python
 #+BEGIN_SRC emacs-lisp
   (setq major-mode-remap-alist
