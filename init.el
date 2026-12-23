@@ -70,10 +70,7 @@
  '(custom-safe-themes
    '("a6920ee8b55c441ada9a19a44e9048be3bfb1338d06fc41bce3819ac22e4b5a1"
      default))
- '(package-selected-packages
-   '(ace-window cape casual corfu eldoc-mouse emacsql embark-consult
-                flycheck magit marginalia orderless org-modern
-                rainbow-delimiters sly))
+ '(package-selected-packages nil)
  '(safe-local-variable-values
    '((eval pyvenv-activate
            (expand-file-name ".venv"

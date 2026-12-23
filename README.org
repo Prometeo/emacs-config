@@ -697,7 +697,7 @@ https://github.com/minad/corfu
   (corfu-preselect 'first)
   :bind (:map corfu-map
               ;; Match `corfu-quick-complete' keybinding to `avy-goto-line'
-              ("s-j" . corfu-quick-complete))
+              ("M-j" . corfu-quick-complete))
   :init
   ;; Enable Corfu
   (global-corfu-mode t)
@@ -926,10 +926,31 @@ Bash
 
 Html
 #+BEGIN_SRC emacs-lisp
-(use-package emmet-mode
-  :elpaca t)
-(add-hook 'sgml-mode-hook 'emmet-mode) ;; Auto-start on any markup modes
-(add-hook 'css-mode-hook  'emmet-mode) ;; enable Emmet's css abbreviation.
+(use-package web-mode
+  :elpaca t
+  :mode
+  (("\\.html?\\'" . web-mode)
+   ("\\.phtml\\'" . web-mode)
+   ("\\.php\\'" . web-mode)
+   ("\\.tpl\\'" . web-mode)
+   ("\\.[agj]sp\\'" . web-mode)
+   ("\\.as[cp]x\\'" . web-mode)
+   ("\\.erb\\'" . web-mode)
+   ("\\.mustache\\'" . web-mode)
+   ("\\.djhtml\\'" . web-mode)))
+
+(use-package emmet2-mode
+  :elpaca (emmet2-mode
+           :type git
+           :host github
+           :repo "P233/emmet2-mode"
+           :files (:defaults "data" "NOTICE"))
+  :hook ((html-mode . emmet2-mode)
+         (mhtml-mode . emmet2-mode)
+         (web-mode . emmet2-mode)
+         (css-base-mode . emmet2-mode)
+         (js-base-mode . emmet2-mode)
+         (typescript-ts-base-mode . emmet2-mode)))
 #+END_SRC
 
 Python
