@@ -928,6 +928,10 @@ Html
 #+BEGIN_SRC emacs-lisp
 (use-package web-mode
   :elpaca t
+  :custom
+  (web-mode-markup-indent-offset 2)
+  (web-mode-css-indent-offset 2)
+  (web-mode-code-indent-offset 2)
   :mode
   (("\\.html?\\'" . web-mode)
    ("\\.phtml\\'" . web-mode)
@@ -1264,7 +1268,7 @@ Org Roam
   (add-hook 'before-save-hook #'my/org-update-updated-timestamp)
 
   (use-package org-roam
-    :ensure nil
+    :elpaca t
     :custom
     (org-roam-directory "~/Documents/roam-notes")
     (org-roam-capture-templates
